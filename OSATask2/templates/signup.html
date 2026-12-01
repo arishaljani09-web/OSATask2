@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toka Fitness | Create Account</title>
+    <!-- Reuses style.css so Login and Signup match -->
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <h2>Join Toka Fitness</h2>
+        <p class="subtitle">Create an account to track your workouts.</p>
+
+        <form id="signup-form">
+            <div class="input-group">
+                <label for="full-name">Full Name</label>
+                <input type="text" id="full-name" placeholder="Alex Jordan" required>
+            </div>
+
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password (min 8 characters)</label>
+                <input type="password" id="password" placeholder="••••••••" minlength="8" required>
+            </div>
+
+            <button type="submit">Create Account</button>
+            <p id="status-message"></p>
+        </form>
+
+        <!-- CONNECTION 3: Clicking this link sends the user back to the /login route -->
+        <p class="switch-page">
+            Already have an account? <a href="/login">Sign in</a>
+        </p>
+    </div>
+
+    <script src="../static/signup.js"></script>
+</body>
+</html>

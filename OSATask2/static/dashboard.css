@@ -1,0 +1,302 @@
+/* CSS Variables allow instant text scaling and high-contrast switching */
+:root {
+    --base-font-size: 16px;
+    --bg-color: #f1f5f9;
+    --card-bg: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent-color: #10b981;
+    --accent-hover: #059669;
+    --border-color: #e2e8f0;
+    --top-bar-bg: #0f172a;
+    --top-bar-text: #f8fafc;
+    --pill-bg: #1e293b;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07);
+}
+
+/* High-contrast theme overrides */
+body.high-contrast {
+    --bg-color: #000000;
+    --card-bg: #000000;
+    --text-primary: #ffff00;
+    --text-secondary: #ffffff;
+    --accent-color: #00ffff;
+    --accent-hover: #00cccc;
+    --border-color: #ffff00;
+    --top-bar-bg: #000000;
+    --top-bar-text: #ffff00;
+    --pill-bg: #000000;
+    --shadow: none;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: var(--base-font-size);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.5;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.top-bar {
+    background-color: var(--top-bar-bg);
+    color: var(--top-bar-text);
+    padding: 1rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--border-color);
+    gap: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.logo-badge {
+    background-color: var(--accent-color);
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 1.1rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.top-bar h1 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.welcome-text {
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+body.high-contrast .welcome-text {
+    color: #ffffff;
+}
+
+.controls-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.control-pill {
+    background-color: var(--pill-bg);
+    border: 1px solid #334155;
+    padding: 0.35rem 0.75rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+}
+
+body.high-contrast .control-pill {
+    border-color: #ffff00;
+}
+
+select, button, .logout-btn {
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+select {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 0.25rem 0.5rem;
+}
+
+.control-pill button {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 0.25rem 0.55rem;
+}
+
+.contrast-btn {
+    background-color: var(--pill-bg);
+    color: var(--top-bar-text);
+    border: 1px solid var(--accent-color);
+    padding: 0.45rem 0.85rem;
+}
+
+.contrast-btn:hover {
+    background-color: var(--accent-color);
+    color: #0f172a;
+}
+
+.logout-btn {
+    background-color: #ef4444;
+    color: #ffffff;
+    border: 1px solid #ef4444;
+    padding: 0.45rem 0.9rem;
+    text-decoration: none;
+}
+
+.dashboard-container {
+    max-width: 1150px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.section-header h2 {
+    margin: 0;
+    font-size: 1.35rem;
+}
+
+.date-badge {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+body.high-contrast .card {
+    border-width: 2px;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.metric-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0.6rem 0;
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background-color: var(--border-color);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 0.6rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--accent-color);
+}
+
+.progress-fill.accent-orange { background-color: #f97316; }
+.progress-fill.accent-blue { background-color: #3b82f6; }
+body.high-contrast .progress-fill { background-color: #00ffff; }
+
+.status-pill {
+    display: inline-block;
+    background-color: rgba(16, 185, 129, 0.15);
+    color: var(--accent-hover);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    margin-bottom: 0.45rem;
+}
+
+.stat-sub {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.plans-header {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.plans-header h2 { margin: 0 0 0.25rem 0; font-size: 1.25rem; }
+.section-subtitle { margin: 0; font-size: 0.9rem; color: var(--text-secondary); }
+
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.plan-item {
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.25rem;
+    background-color: var(--bg-color);
+}
+
+.plan-badge {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: #0f172a;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    margin-bottom: 0.6rem;
+}
+
+.plan-badge.nutrition {
+    background-color: #3b82f6;
+    color: #ffffff;
+}
+
+.plan-item h3 { margin: 0 0 0.4rem 0; font-size: 1.05rem; }
+.plan-item p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); }

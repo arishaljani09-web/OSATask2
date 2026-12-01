@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toka Fitness | Sign In</title>
+    <!-- Connects CSS from the static folder -->
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Sign in to access your Toka Fitness dashboard.</p>
+
+        <form id="login-form">
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" id="login-btn">Sign In</button>
+            <p id="status-message"></p>
+        </form>
+
+        <!-- CONNECTION 1: Clicking this link sends the user to the /signup route -->
+        <p class="switch-page">
+            Don't have an account? <a href="/signup">Create one here</a>
+        </p>
+    </div>
+
+    <!-- Connects JS from the static folder -->
+    <script src="../static/login.js"></script>
+</body>
+</html>
